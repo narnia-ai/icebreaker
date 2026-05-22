@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Icebreaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--c1:#FF6B6B;--c2:#FFD166;--c3:#06D6A0;--c4:#118AB2;--c5:#F4845F;--bg:#FAFAF7;--card:#fff;--text:#1A1A2E;--muted:#6B7280;--border:#E5E7EB;--radius:16px;--shadow:0 4px 24px rgba(0,0,0,.08)}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.header{text-align:center;padding:18px 0 14px}
+.header h1{font-family:'Poppins',sans-serif;font-size:26px;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tabs{display:flex;gap:4px;background:#EFEFEF;padding:4px;border-radius:14px;margin-bottom:20px}
+.tab{flex:1;padding:10px 6px;text-align:center;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;border:none;background:transparent;font-family:inherit;color:var(--muted)}
+.tab.active{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.q-meta{font-size:12px;color:var(--muted);text-align:right;margin-bottom:10px}
+.q-grid{display:grid;gap:12px}
+.q-card{background:var(--card);border-radius:var(--radius);padding:18px 20px;border-left:5px solid;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:14px;animation:slideIn .35s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-family:'Poppins',sans-serif;font-size:22px;font-weight:900;min-width:30px;line-height:1}
+.q-text{font-size:16px;line-height:1.6;font-weight:500}
+.q-card:nth-child(1){border-color:var(--c1);animation-delay:.04s}.q-card:nth-child(1) .q-num{color:var(--c1)}
+.q-card:nth-child(2){border-color:var(--c2);animation-delay:.08s}.q-card:nth-child(2) .q-num{color:var(--c2)}
+.q-card:nth-child(3){border-color:var(--c3);animation-delay:.12s}.q-card:nth-child(3) .q-num{color:var(--c3)}
+.q-card:nth-child(4){border-color:var(--c4);animation-delay:.16s}.q-card:nth-child(4) .q-num{color:var(--c4)}
+.q-card:nth-child(5){border-color:var(--c5);animation-delay:.20s}.q-card:nth-child(5) .q-num{color:var(--c5)}
+.btn-shuffle{width:100%;margin-top:16px;padding:14px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,var(--c1),var(--c4));color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s,transform .1s}
+.btn-shuffle:hover{opacity:.9}.btn-shuffle:active{transform:scale(.97)}
+.spin-icon{transition:transform .5s}.btn-shuffle:hover .spin-icon{transform:rotate(180deg)}
+.roulette-section{display:flex;flex-direction:column;align-items:center;gap:16px}
+.name-entry{width:100%;background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.name-entry h3{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.name-row{display:flex;gap:8px;margin-bottom:10px}
+.name-row input{flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
+.name-row input:focus{border-color:var(--c3)}
+.name-row button{padding:9px 14px;border:none;border-radius:10px;background:var(--c3);color:#fff;font-weight:700;font-family:inherit;cursor:pointer;font-size:18px}
+.name-tags{display:flex;flex-wrap:wrap;gap:6px}
+.name-tag{padding:5px 12px 5px 10px;background:#F0FDF9;border:1.5px solid #A7F3D0;border-radius:20px;font-size:13px;display:flex;align-items:center;gap:6px;color:#065F46}
+.name-tag .del{cursor:pointer;color:#9CA3AF;font-size:12px}.name-tag .del:hover{color:var(--c1)}
+.wheel-wrap{position:relative;width:320px;height:320px}
+#wheel{border-radius:50%;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.wheel-pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--c1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.btn-spin{padding:14px 48px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(255,107,107,.3);transition:opacity .2s,transform .1s}
+.btn-spin:hover{opacity:.9}.btn-spin:active{transform:scale(.97)}.btn-spin:disabled{opacity:.5;cursor:not-allowed}
+.result-banner{background:linear-gradient(135deg,var(--c4),var(--c3));color:#fff;border-radius:var(--radius);padding:16px 24px;text-align:center;width:100%;animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.result-banner .label{font-size:11px;opacity:.8;letter-spacing:.5px;text-transform:uppercase}
+.result-banner .name{font-family:'Poppins',sans-serif;font-size:28px;font-weight:900;margin-top:2px}
+.edit-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.edit-header-left h2{font-size:16px;font-weight:700}
+.edit-header-left p{font-size:12px;color:var(--muted);margin-top:2px}
+.edit-actions{display:flex;gap:8px}
+.btn-sm{padding:8px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--card);color:var(--text);transition:all .15s;white-space:nowrap}
+.btn-sm:hover{background:#F3F4F6}
+.btn-sm.primary{background:var(--c4);color:#fff;border-color:var(--c4)}.btn-sm.primary:hover{opacity:.85}
+.btn-sm.danger{background:#FEF2F2;color:#DC2626;border-color:#FECACA}.btn-sm.danger:hover{background:#FEE2E2}
+.edit-list{display:grid;gap:8px;margin-bottom:16px}
+.edit-row{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:10px 12px;border:1.5px solid var(--border);transition:border-color .2s;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.edit-row:focus-within{border-color:var(--c4)}
+.edit-row .row-num{font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;color:var(--muted);min-width:24px;text-align:right}
+.edit-row input{flex:1;border:none;outline:none;font-size:15px;font-family:inherit;color:var(--text);background:transparent;line-height:1.5}
+.edit-row .del-row{background:none;border:none;cursor:pointer;color:#D1D5DB;font-size:18px;padding:2px 4px;transition:color .15s;font-family:inherit}
+.edit-row .del-row:hover{color:var(--c1)}
+.add-row-area{display:flex;gap:8px}
+.add-row-input{flex:1;padding:12px 16px;border:2px dashed var(--border);border-radius:12px;font-size:15px;font-family:inherit;outline:none;background:transparent;color:var(--text);transition:border-color .2s}
+.add-row-input:focus{border-color:var(--c3);border-style:solid}
+.btn-add-row{padding:12px 18px;border:none;border-radius:12px;background:var(--c3);color:#fff;font-size:20px;font-family:inherit;cursor:pointer;transition:opacity .2s}
+.btn-add-row:hover{opacity:.85}
+.edit-paste-area{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-family:inherit;outline:none;resize:vertical;line-height:1.7;color:var(--text);background:var(--card);transition:border-color .2s;min-height:160px}
+.edit-paste-area:focus{border-color:var(--c4)}
+.section-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;margin-top:20px}
+.divider{border:none;border-top:1.5px dashed var(--border);margin:20px 0}
+.save-bar{background:var(--bg);padding:12px 0 0;border-top:1px solid var(--border);margin-top:16px;display:flex;gap:8px;align-items:center}
+.save-msg{font-size:12px;color:var(--c3);font-weight:700;flex:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>🎉 Team Icebreaker</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('q',this)">❓ 質問カード</button>
+    <button class="tab" onclick="switchTab('r',this)">🎰 ルーレット</button>
+    <button class="tab" onclick="switchTab('e',this)">✏️ 質問を編集</button>
+  </div>
+
+  <div id="tab-q">
+    <div class="q-meta" id="qMeta"></div>
+    <div class="q-grid" id="qGrid"></div>
+    <button class="btn-shuffle" onclick="shuffle()">
+      <span class="spin-icon">🔀</span> 質問をシャッフル
+    </button>
+  </div>
+
+  <div id="tab-r" style="display:none">
+    <div class="roulette-section">
+      <div class="name-entry">
+        <h3>参加者を追加</h3>
+        <div class="name-row">
+          <input id="nameInput" placeholder="名前を入力..." onkeydown="if(event.key==='Enter')addName()"/>
+          <button onclick="addName()">＋</button>
+        </div>
+        <div class="name-tags" id="nameTags"></div>
+      </div>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheel" width="320" height="320"></canvas>
+      </div>
+      <button class="btn-spin" id="spinBtn" onclick="spin()">スピン！</button>
+      <div id="resultBanner"></div>
+    </div>
+  </div>
+
+  <div id="tab-e" style="display:none">
+    <div class="edit-header">
+      <div class="edit-header-left">
+        <h2>質問リストを編集</h2>
+        <p id="editCount"></p>
+      </div>
+      <div class="edit-actions">
+        <button class="btn-sm danger" onclick="clearAll()">全削除</button>
+        <button class="btn-sm primary" onclick="saveEdit()">✅ 保存して反映</button>
+      </div>
+    </div>
+    <div class="edit-list" id="editList"></div>
+    <div class="add-row-area">
+      <input class="add-row-input" id="addInput" placeholder="＋ 新しい質問を入力してEnter..." onkeydown="if(event.key==='Enter')addEditRow()"/>
+      <button class="btn-add-row" onclick="addEditRow()">＋</button>
+    </div>
+    <hr class="divider">
+    <div class="section-label">📋 まとめて貼り付けて追加</div>
+    <textarea class="edit-paste-area" id="pasteArea" placeholder="テキストを貼り付けて追加、複数ある場合は改行してください"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn-sm primary" onclick="applyPaste(false)" style="flex:1">追加する</button>
+      <button class="btn-sm danger" onclick="applyPaste(true)" style="flex:1">入れ替える（既存を削除）</button>
+    </div>
+    <div class="save-bar">
+      <span class="save-msg" id="saveMsg"></span>
+      <button class="btn-sm primary" onclick="saveEdit()">✅ 保存して反映</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLORS=['#FF6B6B','#FFD166','#06D6A0','#118AB2','#F4845F','#9B5DE5','#F15BB5','#00BBF9','#00F5D4','#FEE440'];
+let allQ=[
+  '最近食べて感動したものは何ですか？',
+  'もし明日、急に1日休みになったら何をしますか？',
+  '最近ポチった（ネットで買った）もので、当たりだったものは？',
+  '今の気分を「天気」に例えると何ですか？',
+  '仕事中によく聴く音楽や、集中するための儀式はありますか？',
+  'タイムマシンがあったら、過去と未来どっちに行きたい？',
+  '自分だけの「機嫌を直すためのご褒美」は何？',
+  '実はこれ、密かに続けている小さな習慣です、というものは？',
+  '今まで訪れた場所の中で、一番思い出深いのはどこ？',
+  '新人の頃の自分に一つだけアドバイスするなら何て言う？',
+  '今、チームの誰かに「ありがとう」と伝えたいプチ感謝は？',
+  '目覚まし時計が鳴る前に起きる派？それとも二度寝派？',
+  '子供の頃の夢は何でしたか？',
+  '一生これしか食べられないとしたら、何を選びますか？',
+  '自分の性格を「色」で表すと何色？',
+  '無人島に一つだけ持っていくとしたら何？',
+  '今のマイブーム（ハマっていること）を教えてください！',
+  '好きな季節とその理由を教えてください。',
+  '明日から超能力が一つ使えるとしたら何がいい？',
+  '最近見た映画や読んだ本で、おすすめはありますか？',
+  '人生で一度はやってみたい冒険や挑戦は？',
+  'デスク周りのこだわりポイントを教えてください。',
+  '今週のちょっとした「やった！」な瞬間を教えてください。',
+  '自分を動物に例えるとしたら何？その理由は？',
+  '朝ごはん派？それとも抜く派？',
+  '最近使い始めた便利なアプリやツールはありますか？',
+  '今週のちょっとした「やった！」な瞬間は？',
+  'チームに一つスーパーパワーを与えられるとしたら？',
+  '最後に大笑いしたのはいつ？何で？',
+  'もし1週間だけ別の仕事ができるなら何をしたい？',
+  '最近誰かに教えてもらった、ちょっとした豆知識は？',
+  '自分の名前の由来や、名前にまつわるエピソードはありますか？',
+  '次の連休、どこかに行くとしたら国内・海外どちら？どこに？',
+  'もしこのチームでバンドを組むとしたら、あなたは何担当？',
+  '今の自分のテンションを0〜100で表すと何点？',
+  '好きなコンビニスイーツランキング1位を教えてください！',
+  '電車やバスで絶対座れる「神ポジション」はどこだと思う？',
+  'もし1ヶ月だけ別の職業に就けるとしたら何をしたい？',
+  '休日の朝、理想の過ごし方は？',
+  '人生でいちばん影響を受けた言葉や名言は？',
+  'チームの雰囲気を一言で「食べ物」に例えるとしたら？',
+  '「自分の取扱説明書」があったとしたら、一番大事な注意書きは？',
+  'もし今夜、好きな有名人と食事できるとしたら誰を選ぶ？',
+  '仕事でいちばん「楽しい！」と感じる瞬間はどんな時？',
+  '子供の頃に熱中していた遊びや趣味は何ですか？',
+  'もし会社でペットを飼えるとしたら何を飼いたい？',
+  '「これは天才的だ」と思った便利グッズや工夫はありますか？',
+  '仕事以外で今一番学びたいことは何ですか？',
+  '最近「これ買ってよかった！」と思ったものを教えてください。',
+  '最近チャレンジしたこと、または挑戦したいことは？',
+];
+let editQ=[...allQ],shown=[],names=[],spinning=false;
+
+function switchTab(id,el){
+  ['q','r','e'].forEach(t=>document.getElementById('tab-'+t).style.display='none');
+  document.getElementById('tab-'+id).style.display='';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  if(id==='r')drawWheel();
+  if(id==='e')renderEditList();
+}
+function shuffle(){
+  const pool=[...allQ];shown=[];
+  while(shown.length<Math.min(5,pool.length)&&pool.length>0){
+    const i=Math.floor(Math.random()*pool.length);shown.push(pool.splice(i,1)[0]);
+  }
+  const grid=document.getElementById('qGrid');grid.innerHTML='';
+  shown.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML=`<div class="q-num">${i+1}</div><div class="q-text">${q}</div>`;
+    grid.appendChild(d);
+  });
+  document.getElementById('qMeta').textContent=`質問プール: ${allQ.length}問`;
+}
+function addName(){
+  const inp=document.getElementById('nameInput');
+  const n=inp.value.trim();if(!n)return;
+  names.push(n);inp.value='';renderNames();drawWheel();
+}
+function removeName(i){names.splice(i,1);renderNames();drawWheel();document.getElementById('resultBanner').innerHTML=''}
+function renderNames(){
+  document.getElementById('nameTags').innerHTML=names.map((n,i)=>
+    `<div class="name-tag">${n}<span class="del" onclick="removeName(${i})">✕</span></div>`).join('');
+}
+function drawWheel(angle){
+  const cv=document.getElementById('wheel');if(!cv)return;
+  const ctx=cv.getContext('2d'),cx=160,cy=160,r=155;
+  ctx.clearRect(0,0,320,320);
+  if(!names.length){
+    ctx.fillStyle='#F3F4F6';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#9CA3AF';ctx.font='14px "Zen Maru Gothic"';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('参加者を追加してください',cx,cy);return;
+  }
+  const n=names.length,arc=Math.PI*2/n,off=angle||0;
+  names.forEach((nm,i)=>{
+    const s=off+i*arc,e=s+arc;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s,e);ctx.closePath();
+    ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(s+arc/2);
+    ctx.textAlign='right';ctx.fillStyle='#fff';
+    const fs=n>12?11:n>8?13:15;
+    ctx.font=`bold ${fs}px "Zen Maru Gothic"`;
+    ctx.fillText(nm.length>8?nm.slice(0,7)+'…':nm,r-10,0);
+    ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(cx,cy,20,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.strokeStyle='#E5E7EB';ctx.lineWidth=2;ctx.stroke();
+}
+function spin(){
+  if(spinning||!names.length){if(!names.length)alert('参加者を追加してください');return}
+  spinning=true;document.getElementById('spinBtn').disabled=true;
+  document.getElementById('resultBanner').innerHTML='';
+  const target=Math.floor(Math.random()*names.length);
+  const arc=Math.PI*2/names.length;
+  const finalAngle=Math.PI*2*names.length*(3+Math.random()*3)+(Math.PI*2-target*arc-arc/2-Math.PI/2);
+  let start=null;
+  const easeOut=t=>1-Math.pow(1-t,4);
+  function step(ts){
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/4500,1);
+    drawWheel((easeOut(p)*finalAngle)%(Math.PI*2));
+    if(p<1){requestAnimationFrame(step)}
+    else{
+      spinning=false;document.getElementById('spinBtn').disabled=false;
+      document.getElementById('resultBanner').innerHTML=
+        `<div class="result-banner"><div class="label">🎉 選ばれた人</div><div class="name">${names[target]}</div></div>`;
+    }
+  }
+  requestAnimationFrame(step);
+}
+function renderEditList(){
+  const list=document.getElementById('editList');list.innerHTML='';
+  editQ.forEach((q,i)=>{
+    const row=document.createElement('div');row.className='edit-row';
+    row.innerHTML=`<span class="row-num">${i+1}</span>
+      <input value="${q.replace(/"/g,'&quot;').replace(/</g,'&lt;')}" onchange="editQ[${i}]=this.value" placeholder="質問を入力..."/>
+      <button class="del-row" onclick="deleteRow(${i})" title="削除">×</button>`;
+    list.appendChild(row);
+  });
+  document.getElementById('editCount').textContent=`現在 ${editQ.length} 問登録中`;
+  document.getElementById('saveMsg').textContent='';
+}
+function deleteRow(i){editQ.splice(i,1);renderEditList()}
+function addEditRow(){
+  const inp=document.getElementById('addInput');
+  const v=inp.value.trim();if(!v)return;
+  editQ.push(v);inp.value='';renderEditList();
+  setTimeout(()=>{const rows=document.querySelectorAll('.edit-row input');if(rows.length)rows[rows.length-1].focus()},50);
+}
+function clearAll(){if(confirm('全ての質問を削除しますか？')){editQ=[];renderEditList()}}
+function applyPaste(replace){
+  const raw=document.getElementById('pasteArea').value;
+  const lines=raw.split('\n').map(l=>l.replace(/^["「]|["」,;\s]+$/g,'').trim()).filter(l=>l.length>1);
+  if(!lines.length){alert('質問が見つかりませんでした');return}
+  if(replace)editQ=[...lines];else editQ=[...editQ,...lines];
+  document.getElementById('pasteArea').value='';renderEditList();
+}
+function saveEdit(){
+  const inputs=document.querySelectorAll('.edit-row input');
+  editQ=Array.from(inputs).map(i=>i.value.trim()).filter(v=>v.length>1);
+  allQ=[...editQ];shuffle();
+  document.getElementById('editCount').textContent=`現在 ${editQ.length} 問登録中`;
+  document.getElementById('saveMsg').textContent=`✅ ${allQ.length}問を保存しました！`;
+  setTimeout(()=>{document.getElementById('saveMsg').textContent=''},3000);
+}
+shuffle();
+</script>
+</body>
+</html>
